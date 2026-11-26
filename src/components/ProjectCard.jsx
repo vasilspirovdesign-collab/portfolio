@@ -53,7 +53,10 @@ export default function ProjectCard({ title = 'Opus Edu', description, dark: isD
     >
       {/* Image */}
       <div style={{ width: '100%', aspectRatio: '329 / 219', overflow: 'hidden', position: 'relative' }}>
-        <img src={THUMBNAILS[title] || opusEduCover} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        {THUMBNAILS[title]
+          ? <img src={THUMBNAILS[title]} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          : <div style={{ width: '100%', height: '100%', background: isDark ? '#2a2a2a' : '#f0f0f0' }} />
+        }
         {visited && (
           <svg width="56" height="56" viewBox="0 0 56 56" fill="none"
             style={{ position: 'absolute', top: '8px', left: '8px' }}

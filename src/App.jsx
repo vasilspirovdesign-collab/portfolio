@@ -14,6 +14,7 @@ import MetawinPage from './pages/MetawinPage'
 import LimechainDSPage from './pages/LimechainDSPage'
 import IsogonalPage from './pages/IsogonalPage'
 import HederaMultiSigPage from './pages/HederaMultiSigPage'
+import PayooPage from './pages/PayooPage'
 import AboutPage from './pages/AboutPage'
 import WorkflowPage from './pages/WorkflowPage'
 import MobileModal from './components/MobileModal'
@@ -192,6 +193,16 @@ export default function App() {
     if (selectedProject === 'ISO-Q Investment Platform') {
       return (
         <><MobileModal /><IsogonalPage
+          dark={dark}
+          onHome={() => setPage('home')}
+          onBack={() => setPage('projects')}
+          onToggle={toggle}
+        /></>
+      )
+    }
+    if (selectedProject === 'Payoo WL Prototype') {
+      return (
+        <><MobileModal /><PayooPage
           dark={dark}
           onHome={() => setPage('home')}
           onBack={() => setPage('projects')}

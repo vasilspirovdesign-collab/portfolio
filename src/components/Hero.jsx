@@ -78,7 +78,7 @@ export default function Hero({ onGoResume }) {
             <span style={rowText}>+359878517684</span>
           </a>
           <div style={{ position: 'relative', width: '1px', height: '48px', backgroundColor: '#d0d2d0', flexShrink: 0 }} />
-          <a href="https://drive.google.com/file/d/1-WYoSnZLRGWSLbxg94zymQg0IVdhaKx7/view?usp=sharing" target="_blank" rel="noopener noreferrer" style={{ position: 'relative', display: 'flex', width: '192px', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none', ...rowText }}>
+          <a href="https://drive.google.com/file/d/1K1Tq876xh9he41Rg7ik8EEz97LeBgrjr/view?usp=sharing" target="_blank" rel="noopener noreferrer" style={{ position: 'relative', display: 'flex', width: '192px', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none', ...rowText }}>
             <Download size={24} strokeWidth={1.5} color="#414141" aria-hidden="true" style={{ flexShrink: 0 }} />
             Resume
           </a>
