@@ -1,22 +1,22 @@
 import { t } from './theme'
 
 export const navLabel = {
-  fontFamily: "'Bitter', Georgia, serif",
+  fontFamily: "Bitter, Georgia, serif",
   fontSize: '18px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.18px',
 }
 
 export const bodyText = {
-  fontFamily: "'Bitter', Georgia, serif",
+  fontFamily: "Bitter, Georgia, serif",
   fontSize: '16px', fontWeight: 400, lineHeight: '25.6px', letterSpacing: '0px',
 }
 
 export const heading = {
-  fontFamily: "'Bitter', Georgia, serif",
-  fontSize: '22px', fontWeight: 500, lineHeight: '28px', letterSpacing: '0.22px',
+  fontFamily: "Bitter, Georgia, serif",
+  fontSize: '22px', fontWeight: 700, lineHeight: '28px', letterSpacing: '0.22px',
 }
 
 export const breadcrumbSep = {
-  fontFamily: "'Bitter', Georgia, serif",
+  fontFamily: "Bitter, Georgia, serif",
   fontSize: '22px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0.22px',
 }
 

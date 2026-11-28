@@ -47,7 +47,7 @@ export default function ProjectDetailPage({ dark, onBack, onHome, onToggle, proj
                   </a>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '40px', ...bodyText, color: textPrimary }}>
-                  <p style={{ margin: 0 }}>Role: Senior UX Designer · End-to-End Product Design</p>
+                  <p style={{ margin: 0 }}>Role: Lead UX/UI Designer · End-to-End Product Design</p>
                   <p style={{ margin: 0 }}>OpusEdu is a scalable learning platform where instructors create and publish courses, learners discover and purchase them, and blockchain-verified certificates act as permanent, tamper-proof credentials.</p>
                   <p style={{ margin: 0 }}>The platform serves three distinct user types - admins, content creators, and learners - each with fundamentally different goals, mental models, and levels of technical fluency.</p>
                   <p style={{ margin: 0 }}>Starting with no design system and no UX playbook for Web3 education meant every pattern had to be invented - then tested against three fundamentally different user types.</p>

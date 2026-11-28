@@ -41,7 +41,7 @@ export default function MetawinPage({ dark, onBack, onHome, onToggle }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '26px', maxWidth: '694px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <h1 style={{ margin: 0, ...heading, color: textPrimary }}>MetaWin - Metamarket</h1>
-              <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Senior UX Designer · UX Audit · Web App Design · Design System</p>
+              <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Lead UX/UI Designer · UX Audit · Web App Design · Design System</p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {[

@@ -57,7 +57,7 @@ export default function SidebarNav({ dark, tabs, activeTab, onTabChange, complet
             >
               {label}
               {(isExternal || isNavLink) && <SquareArrowOutUpRight size={18} strokeWidth={1.75} style={{ flexShrink: 0 }} />}
-              {isCompleted && <Check size={18} strokeWidth={1.75} style={{ flexShrink: 0, marginLeft: 'auto' }} />}
+              {isCompleted && <Check size={18} strokeWidth={1.75} style={{ flexShrink: 0 }} />}
             </span>
           </button>
         )

@@ -11,7 +11,7 @@ import limechainThumb from '../assets/limechain-thumb.png'
 import isoqThumb from '../assets/iso-q-thumb.png'
 import hederaMultisigThumb from '../assets/hedera-multisig-thumb.png'
 import harmonyThumb from '../assets/harmony-thumb.png'
-
+import payooThumb from '../assets/payoo-thumb.png'
 
 const THUMBNAILS = {
   'Opus Edu': opusEduCover,
@@ -25,6 +25,7 @@ const THUMBNAILS = {
   'ISO-Q Investment Platform': isoqThumb,
   'Hedera MultiSig': hederaMultisigThumb,
   'Harmony Design System': harmonyThumb,
+  'Payoo WL Prototype': payooThumb,
 }
 
 export default function ProjectCard({ title = 'Opus Edu', description, dark: isDark, onClick, empty, visited = false }) {
@@ -80,7 +81,7 @@ export default function ProjectCard({ title = 'Opus Edu', description, dark: isD
       <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '4px', padding: '12px', height: '136px' }}>
         <div style={{ height: '38px', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
           <p style={{
-            margin: 0, fontFamily: "'Bitter', Georgia, serif",
+            margin: 0, fontFamily: "Bitter, Georgia, serif",
             fontSize: '18px', fontWeight: 400, lineHeight: 1.2,
             letterSpacing: '-0.18px',
             color: visited ? (isDark ? '#a0a0a0' : '#414141') : (isDark ? '#ffffff' : t(isDark, 'text')),
@@ -91,7 +92,7 @@ export default function ProjectCard({ title = 'Opus Edu', description, dark: isD
         </div>
         {description && (
           <p style={{
-            margin: 0, fontFamily: "'Bitter', Georgia, serif",
+            margin: 0, fontFamily: "Bitter, Georgia, serif",
             fontSize: '14px', fontWeight: 400, lineHeight: 1.4,
             color: t(isDark, 'muted'),
             display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden',

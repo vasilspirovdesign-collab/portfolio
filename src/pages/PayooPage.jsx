@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react'
+import payooIntro from '../assets/payoo-intro.png'
+import payooSolution from '../assets/payoo-solution.png'
+import payooUserFlows from '../assets/payoo-user-flows.png'
+import payooLearned from '../assets/payoo-learned.png'
 import { t } from '../theme'
-import { bodyText, heading, contentBlock } from '../styles'
+import { bodyText, heading, contentBlock, photoCard, photoImg } from '../styles'
 import PageLayout from '../components/PageLayout'
 
 const PROJECT = 'Payoo WL Prototype'
@@ -30,13 +34,15 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '26px', maxWidth: '694px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <h1 style={{ margin: 0, ...heading, color: textPrimary }}>Payoo WL Prototype</h1>
-            <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Senior UX Designer · Android · White Label · Prototype</p>
+            <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Lead UX/UI Designer · Client: Payoo · Ingenico SoftPOS white label · Android · Prototype</p>
           </div>
+          <div style={photoCard(dark)}><img src={payooIntro} alt="Payoo WL Prototype overview" style={photoImg} /></div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {[
-              'Payoo WL Prototype is a white-label Android payment application built for banking and fintech clients. The product is designed once and licensed to multiple partners - each deploying it under their own brand, with their own logo, colors, and configuration, as if they had built it themselves.',
-              'The core design challenge is building a product that can wear any brand without breaking. That means token-based theming at the system level, a neutral base UI that sits naturally under any identity, and a clear separation between what clients can configure and what must stay locked to preserve usability and compliance.',
-              'The prototype covers the primary payment flows across onboarding, account management, transfers, transaction history, and settings - designed to validate the white-label system before full development, and to serve as a reference for brand configuration across partner deployments.',
+              "Payoo WL is Payoo's deployment of Ingenico's white-label SoftPOS app for Android. The app turns a merchant's Android device into a card terminal: ring up a sale, take the card, issue a receipt, and handle refunds, voids and end-of-day totals.",
+              "Ingenico designs the template once and licenses it to banking and fintech partners such as Payoo. Each partner ships it to their merchants under their own brand, logo, colors and configuration, as if they had built it themselves.",
+              "The core challenge is a payment terminal that can wear any brand without breaking. That meant token-based theming at the system level, a neutral base UI that sits naturally under any identity, and a clear line between what partners can configure and what stays locked for usability and compliance.",
+              "The prototype covers the core terminal flows: sign-in, sale, transactions, refund, void, analytics and settings. It was built to validate the white-label system under Payoo's brand before full development, and to serve as the reference for configuring later partner deployments.",
             ].map((para, i) => (
               <p key={i} style={{ margin: 0, ...bodyText, color: textPrimary }}>{para}</p>
             ))}
@@ -48,15 +54,15 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>Challenge</h2>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
-            <p style={{ margin: 0 }}>Designing a product that must look like it belongs to many different brands - without becoming generic to the point of being useless to any of them.</p>
-            <p style={{ margin: 0 }}>White label sounds like a theming problem. In practice it is a system design problem. Every component, every layout decision, and every copy choice has to account for the fact that the product will be deployed by clients whose brand guidelines you do not control - a pale yellow primary color, a very wide logo, a language with longer strings, a feature set that is three modules smaller than the default.</p>
+            <p style={{ margin: 0 }}>Make one terminal look native to many brands, without becoming so generic that it serves none of them.</p>
+            <p style={{ margin: 0 }}>White label sounds like a theming problem. In practice it is a system design problem. Every component, layout and line of copy has to survive brands you do not control: a pale yellow primary, a very wide logo, a language with longer strings, a feature set three modules smaller than the default.</p>
             <ul style={{ margin: 0, paddingLeft: '24px', listStyleType: 'disc', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <li><strong>Brand range</strong> - components must stay accessible and balanced across any color combination a client might bring, including low-contrast primaries and oversized logo assets</li>
-              <li><strong>Feature flags</strong> - screens must remain coherent when optional modules are turned off, with no empty gaps or broken layouts</li>
-              <li><strong>Content variation</strong> - strings, legal copy, and support contacts differ per client, so no copy can be baked into the design</li>
-              <li><strong>Compliance and security flows</strong> - certain interaction patterns and legal disclosures must remain locked regardless of client configuration preferences</li>
+              <li><strong>Brand range</strong> - Components must stay accessible and balanced with any colors a partner brings, including low-contrast primaries and oversized logos.</li>
+              <li><strong>Feature flags</strong> - Screens must stay coherent when optional modules are switched off, with no gaps or broken layouts.</li>
+              <li><strong>Content variation</strong> - Strings, legal copy and support contacts differ per partner, so no copy can be baked into the design.</li>
+              <li><strong>Compliance and security</strong> - Payment confirmations, PIN entry and legal disclosures must stay locked, whatever a partner wants to configure.</li>
             </ul>
-            <p style={{ margin: 0 }}>The prototype had to validate that the system held under these conditions - not just that it looked good in the default brand.</p>
+            <p style={{ margin: 0 }}>The prototype had to prove the system held under these conditions, not just that it looked good in the default brand.</p>
           </div>
         </div>
       )}
@@ -65,13 +71,13 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>My Role</h2>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
-            <p style={{ margin: 0 }}>Lead UX/UI Designer - full ownership of the white-label design system and prototype, from token architecture through high-fidelity Android screens.</p>
+            <p style={{ margin: 0 }}>Lead UX/UI designer, with full ownership of the design system behind the white-label template and of the Payoo prototype, from token architecture to high-fidelity Android screens.</p>
             <ul style={{ margin: 0, paddingLeft: '24px', listStyleType: 'disc', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <li><strong>Token-based design system</strong> - color, typography, radius, spacing, and icon tokens structured for per-brand theme swaps via Figma variable modes</li>
-              <li><strong>Component library</strong> - neutral base components designed to hold across any brand configuration</li>
-              <li><strong>User flows</strong> - onboarding, payment, account management, transaction history, and settings</li>
-              <li><strong>High-fidelity Android prototype</strong> - implementation-ready screens across the primary flows</li>
-              <li><strong>Brand configuration model</strong> - defining what clients can change, what is locked, and why</li>
+              <li><strong>Design tokens</strong> - Color, typography, radius, spacing and icon tokens, structured for per-brand theme swaps with Figma variable modes.</li>
+              <li><strong>Component library</strong> - Neutral base components that hold under any brand configuration.</li>
+              <li><strong>User flows</strong> - Sign-in, sale, transactions, refund, void, analytics and settings.</li>
+              <li><strong>High-fidelity prototype</strong> - Implementation-ready Android screens across the core flows.</li>
+              <li><strong>Brand configuration model</strong> - What partners can change, what is locked, and why.</li>
             </ul>
           </div>
         </div>
@@ -81,11 +87,11 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>Process</h2>
           <ol style={{ margin: 0, paddingLeft: '24px', listStyleType: 'decimal', display: 'flex', flexDirection: 'column', gap: '32px', ...bodyText, color: textPrimary }}>
-            <li><strong>Token Architecture First</strong> - Before any screens, mapped the full token layer: brand colors (primary, secondary, surface, error), typography scale, border radius, and spacing. Each token was defined in two layers - a primitive layer (the raw values) and a semantic layer (the named roles). Brand swapping operates at the semantic layer, leaving the component layer untouched.</li>
-            <li><strong>Worst-Case Brand Testing</strong> - Deliberately stress-tested components against difficult brand inputs: a pale yellow primary, a monochrome palette, a logo twice the expected width. Components that failed contrast or broke layout under these inputs were redesigned before moving to default-brand polish.</li>
-            <li><strong>Flow Mapping</strong> - Mapped the primary payment flows before wireframes: onboarding (identity verification, account setup), payment (recipient selection, amount entry, confirmation, receipt), account management, transaction history, and settings. Feature flag states were mapped alongside the default flows, not as an afterthought.</li>
-            <li><strong>Android-Specific Patterns</strong> - Applied Material Design conventions where they aligned with the product's interaction model, and departed from them deliberately where the payment context required different affordances - particularly around confirmation flows and biometric authentication prompts.</li>
-            <li><strong>Prototype for Validation</strong> - The prototype was built to test the system under real brand conditions, not to demonstrate the default theme. Multiple brand configurations were applied to the same component set to confirm that the token architecture held before handoff.</li>
+            <li><strong>Tokens first.</strong> Before any screens, I mapped the full token layer: brand colors (primary, secondary, surface, error), type scale, radius and spacing. Tokens sit in two layers: primitives hold the raw values, semantic tokens name the roles. A brand swap changes only the primitives, so semantic tokens and components stay untouched.</li>
+            <li><strong>Worst-case brand testing.</strong> I stress-tested components against difficult brand inputs: a pale yellow primary, a monochrome palette, a logo twice the expected width. Anything that failed contrast or broke layout was redesigned before default-brand polish.</li>
+            <li><strong>Flow mapping.</strong> I mapped the terminal flows before wireframes: sign-in and device setup, sale (amount, card, PIN, outcome, receipt), transactions, refund, void, analytics and settings. Feature-flag states were mapped alongside the default flows, not as an afterthought.</li>
+            <li><strong>Android patterns.</strong> I followed Material Design where it fit the interaction model, and departed from it deliberately where payments needed different affordances, mainly confirmation steps and biometric prompts.</li>
+            <li><strong>Prototype to validate.</strong> The prototype tested the system under real brand conditions rather than showcasing the default theme. I applied several brand configurations to the same component set to confirm the token architecture held before handoff.</li>
           </ol>
         </div>
       )}
@@ -94,10 +100,10 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>Key Decisions</h2>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
-            <p style={{ margin: 0 }}><strong>Design for the worst brand, not the best.</strong> The instinct in white-label design is to build against a clean, well-specified reference brand and assume other brands will be similar. In practice, clients arrive with pale primaries, oversized logos, and very long strings in languages the designer did not account for. Building the component system against the most demanding plausible brand inputs - before any polish - meant the default brand inherited a more robust system rather than the other way around.</p>
-            <p style={{ margin: 0 }}><strong>Two-layer token model to separate brand from structure.</strong> A single token layer that mixed color values with semantic roles made theme swaps fragile - changing a value in one place could break usage in another context. Separating primitives (the raw values) from semantic tokens (the named roles components reference) meant a full brand swap required changing only the primitive layer, with no risk of structural side effects.</p>
-            <p style={{ margin: 0 }}><strong>Lock the compliance and confirmation flows.</strong> Clients expect control over brand, content, and feature configuration. They do not expect control over the confirmation step of an irreversible payment, the identity verification sequence, or the legal disclosure screens. Defining these as locked early - and communicating clearly why - prevented configuration requests that would have compromised the product's compliance position.</p>
-            <p style={{ margin: 0 }}><strong>Feature flags as first-class design states.</strong> Screens designed only in their fully-featured state produce broken layouts when modules are disabled. Treating each optional module as a design state to be resolved - not a variation to be handled in development - meant the layout system remained coherent regardless of which feature combination a client deployed.</p>
+            <p style={{ margin: 0 }}><strong>Design for the worst brand, not the best.</strong> The instinct in white label is to build against a clean reference brand and assume the others will be similar. Partners actually arrive with pale primaries, oversized logos and long strings in languages you did not plan for. Building against the most demanding plausible inputs, before any polish, meant the default brand inherited a robust system instead of the other way around.</p>
+            <p style={{ margin: 0 }}><strong>Two token layers to separate brand from structure.</strong> A single layer that mixed raw values with semantic roles made theme swaps fragile: changing a value in one place could break it somewhere else. Splitting primitives from the semantic tokens that components reference meant a full brand swap touched only the primitive layer, with no structural side effects.</p>
+            <p style={{ margin: 0 }}><strong>Lock the compliance and confirmation steps.</strong> Partners expect control over brand, content and features. They do not get control over the confirmation before an irreversible sale, refund or void, the PIN entry step, or the legal disclosures. Defining these as locked early, and explaining why, headed off configuration requests that would have weakened the product's compliance position.</p>
+            <p style={{ margin: 0 }}><strong>Feature flags as first-class design states.</strong> Screens designed only in their fully featured state break when modules are switched off. Treating each optional module as a design state to resolve, not a variation to patch in development, kept layouts coherent whatever combination a partner deployed.</p>
           </div>
         </div>
       )}
@@ -105,13 +111,15 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
       {activeTab === 'Solution' && (
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>Solution</h2>
+          <div style={photoCard(dark)}><img src={payooSolution} alt="Payoo core payment flow" style={photoImg} /></div>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
-            <p style={{ margin: 0 }}>A token-based Android payment system that any banking or fintech client can deploy under their own brand - with full control over identity and configuration, and locked structural integrity on compliance and security flows.</p>
-            <p style={{ margin: 0 }}><strong>Onboarding</strong> - Identity verification, account creation, and initial setup flows with configurable content slots for legal copy, support contacts, and brand voice, built on locked interaction patterns for the verification and consent steps.</p>
-            <p style={{ margin: 0 }}><strong>Payments</strong> - Recipient selection, amount entry, confirmation, and receipt screens with a deliberate confirmation gate before any irreversible action - locked across all brand configurations.</p>
-            <p style={{ margin: 0 }}><strong>Account Management</strong> - Balance overview, linked accounts, and profile settings with configurable feature visibility based on client configuration.</p>
-            <p style={{ margin: 0 }}><strong>Transaction History</strong> - Filterable transaction list with status indicators, amount display, and receipt access - designed to hold across different currency formats and transaction type vocabularies per client.</p>
-            <p style={{ margin: 0 }}><strong>Settings</strong> - Security settings (biometrics, PIN, notification preferences) and account management, with client-configurable support contact destinations.</p>
+            <p style={{ margin: 0 }}>A token-based Android SoftPOS template that Payoo, or any other bank or fintech, can deploy under its own brand, with full control over identity and configuration, and compliance and security flows locked.</p>
+            <p style={{ margin: 0 }}><strong>Sign-in and device setup.</strong> Branded splash, email and PIN sign-in with biometrics where supported, a lock screen after inactivity, password reset and device registration. Configurable slots for legal copy, support contacts and brand voice.</p>
+            <p style={{ margin: 0 }}><strong>Sale.</strong> Amount entry, card presentation, PIN, processing and outcome, then a printed receipt, an eReceipt or none. A locked confirmation gate before the payment goes through, the same in every brand.</p>
+            <p style={{ margin: 0 }}><strong>Transactions.</strong> A filterable history with a status on every entry, a detail view, and refund or void straight from the detail. Built to hold across each partner's currency formats and transaction vocabulary.</p>
+            <p style={{ margin: 0 }}><strong>Refund and void.</strong> One shared confirmation, processing and outcome pattern, locked across all brand configurations.</p>
+            <p style={{ margin: 0 }}><strong>Analytics.</strong> End-of-day totals, a trend chart and a breakdown by payment method.</p>
+            <p style={{ margin: 0 }}><strong>Settings.</strong> Connectivity, receipt printing, terminal pairing and logout, with partner-configurable support contacts.</p>
           </div>
         </div>
       )}
@@ -119,41 +127,42 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
       {activeTab === 'User Flows' && (
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>User Flows</h2>
+          <div style={photoCard(dark)}><img src={payooUserFlows} alt="Payoo user flows — transactions, analytics, settings" style={photoImg} /></div>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Login</h3>
-              <p style={{ margin: 0 }}>Entry point for all users. The flow opens on a branded splash screen, then routes to credential entry - email and PIN, with biometric authentication available on supported devices. A lock screen intercepts re-entry after inactivity without full sign-out. Reset password and device registration are handled as branching flows off the main login path, each with their own confirmation and verification steps.</p>
+              <p style={{ margin: 0 }}>The entry point for every user. A branded splash leads to sign-in with email and PIN, with biometrics on supported devices. A lock screen catches re-entry after inactivity without a full sign-out. Password reset and device registration branch off the main path, each with its own confirmation and verification steps.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Sale</h3>
-              <p style={{ margin: 0 }}>The primary payment flow and the most frequently used path in the product. The merchant enters the sale amount, selects the payment method if required, and presents the terminal for card interaction - tap, insert, or swipe. The flow covers PIN entry, processing states, and branches into success and decline outcomes. Successful sales route to receipt options - print, eReceipt, or skip. Pre-auth and Sonic payment method screens are handled as variants within the same flow rather than separate journeys.</p>
+              <p style={{ margin: 0 }}>The core flow and the most used path in the product. The merchant enters the amount, picks a payment method if needed, and presents the terminal for the card: tap, insert or swipe. The flow covers PIN entry, processing, and success or decline. A successful sale goes to receipt options: print, eReceipt or skip. Pre-auth and Sonic are variants within this flow, not separate journeys.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Transactions</h3>
-              <p style={{ margin: 0 }}>A filterable list of all processed transactions with status indicators for each entry - completed, voided, declined, refunded, failed. Selecting a transaction opens the detail view with the full amount, method, timestamp, and available actions. From the detail view, eligible transactions can be voided or refunded without returning to the home screen. Decline and failure states each have their own detail screens with relevant messaging rather than generic error states.</p>
+              <p style={{ margin: 0 }}>A filterable list of every processed transaction, each with its status: completed, voided, declined, refunded or failed. Selecting one opens the detail view with amount, method, timestamp and available actions. Eligible transactions can be voided or refunded right there, without going back to the home screen. Declines and failures get their own detail screens with specific messaging, not a generic error.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Refund</h3>
-              <p style={{ margin: 0 }}>Initiated from the transaction detail screen. The merchant enters the refund amount - full or partial - and the terminal prompts for card presentation to complete the return. The flow mirrors the sale confirmation structure: a locked confirmation step before the irreversible action, processing states, and a success or failure outcome. Partial refunds display the original amount alongside the refund value at the confirmation step to reduce errors.</p>
+              <p style={{ margin: 0 }}>Started from the transaction detail. The merchant enters a full or partial amount, and the terminal prompts for the card to complete the return. It mirrors the sale: a locked confirmation before the irreversible action, processing, then success or failure. For partial refunds, the confirmation shows the original amount next to the refund to reduce errors.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Void</h3>
-              <p style={{ margin: 0 }}>Available on transactions that have not yet settled. The merchant selects the transaction and confirms the void - no card presentation required. A single confirmation screen carries the transaction amount and a clear warning that the action cannot be undone. Processing and outcome states follow the same pattern as sale and refund to keep the interaction model consistent across all terminal actions.</p>
+              <p style={{ margin: 0 }}>For transactions that have not settled yet. The merchant selects the transaction and confirms, with no card needed. A single confirmation screen shows the amount and a clear warning that the action cannot be undone. Processing and outcomes match sale and refund, so every terminal action works the same way.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Analytics</h3>
-              <p style={{ margin: 0 }}>A summary dashboard showing sales volume, transaction counts, and revenue over configurable time periods. The view is designed for quick end-of-shift or end-of-day reference rather than deep analysis - top-level totals with a chart for trend visibility and a breakdown by payment method. Date range selection and station-level filtering allow merchants to scope the data to their own activity.</p>
+              <p style={{ margin: 0 }}>A summary of sales volume, transaction count and revenue over a chosen period. It is built for a quick end-of-shift or end-of-day check, not deep analysis: top-line totals, a trend chart and a breakdown by payment method. Date range and station filters let merchants scope the data to their own activity.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Settings</h3>
-              <p style={{ margin: 0 }}>Covers terminal configuration, connectivity, and account management. Merchants can manage WiFi and network connection, configure receipt printing preferences, and access app-level settings. The get-connected flow handles initial terminal pairing and switching between connected devices. Charge management is accessible from settings for terminals with battery. Logout is positioned at the bottom of the settings hierarchy and requires confirmation before signing out of the device.</p>
+              <p style={{ margin: 0 }}>Terminal configuration, connectivity and account. Merchants manage WiFi and network, set receipt printing preferences and reach app settings. The get-connected flow handles first-time terminal pairing and switching between devices. Terminals with a battery also manage charging here. Logout sits at the bottom and asks for confirmation before signing the device out.</p>
             </div>
 
           </div>
@@ -163,10 +172,11 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
       {activeTab === "Things I've learned.." && (
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>Things I&apos;ve learned..</h2>
+          <div style={photoCard(dark)}><img src={payooLearned} alt="One template, any brand" style={photoImg} /></div>
           <ul style={{ margin: 0, paddingLeft: '24px', listStyleType: 'disc', display: 'flex', flexDirection: 'column', gap: '32px', ...bodyText, color: textPrimary }}>
-            <li><strong>White label is a system design problem, not a theming problem.</strong> Approaching it as a theming exercise - apply tokens, swap colors - produces a product that looks brandable but breaks under real client conditions. The structural decisions (what is locked, how feature flags affect layout, how copy variation is handled) determine whether the system holds. Theming is the last step, not the frame for all the others.</li>
-            <li><strong>Defining what clients cannot change is as important as defining what they can.</strong> Early in the project, configuration flexibility felt like a feature to maximize. The more useful frame was defining the locked core first - the flows and patterns that must remain consistent for compliance, security, and usability - and then identifying what could flex within that constraint. Clients with clear configuration boundaries made better decisions than clients presented with open-ended flexibility.</li>
-            <li><strong>The neutral base UI is the hardest design problem in white label.</strong> A component that looks considered under a strong brand identity can look unfinished under a minimal one. Building a base that reads as intentionally neutral - not defaulted - required more deliberate decisions about proportion, spacing, and typographic hierarchy than a single-brand product would have needed. The neutral base is not the absence of design; it is a specific design target.</li>
+            <li><strong>White label is a system design problem, not a theming problem.</strong> Treat it as theming, apply tokens and swap colors, and you get a product that looks brandable but breaks under real partner conditions. The structural calls decide whether the system holds: what is locked, how feature flags affect layout, how copy varies. Theming comes last, not first.</li>
+            <li><strong>What partners cannot change matters as much as what they can.</strong> Early on, flexibility felt like something to maximize. The better frame was to define the locked core first, the flows and patterns that must stay consistent for compliance, security and usability, and then decide what could flex around it. Partners with clear boundaries made better decisions than partners handed open-ended flexibility.</li>
+            <li><strong>The neutral base UI is the hardest problem in white label.</strong> A component that looks considered under a strong brand can look unfinished under a minimal one. A base that reads as intentionally neutral, not defaulted, took more deliberate choices about proportion, spacing and type hierarchy than a single-brand product would. Neutral is not the absence of design; it is a specific design target.</li>
           </ul>
         </div>
       )}

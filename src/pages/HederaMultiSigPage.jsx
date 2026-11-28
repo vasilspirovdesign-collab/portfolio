@@ -39,7 +39,7 @@ export default function HederaMultiSigPage({ dark, onBack, onHome, onToggle }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '26px', maxWidth: '694px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <h1 style={{ margin: 0, ...heading, color: textPrimary }}>Hedera MultiSig</h1>
-            <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Senior UX Designer · End-to-End Product Design · Branding · Logo Design</p>
+            <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Lead UX/UI Designer · End-to-End Product Design · Branding · Logo Design</p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {[

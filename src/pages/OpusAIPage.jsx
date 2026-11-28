@@ -42,7 +42,7 @@ export default function OpusAIPage({ dark, onBack, onHome, onToggle, onOpenProje
           <div style={{ display: 'flex', flexDirection: 'column', gap: '26px', maxWidth: '694px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <h1 style={{ margin: 0, ...heading, color: textPrimary }}>Opus Edu AI</h1>
-              <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Senior UX Designer · AI Feature Design · End-to-End Product Design</p>
+              <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Lead UX/UI Designer · AI Feature Design · End-to-End Product Design</p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {[
