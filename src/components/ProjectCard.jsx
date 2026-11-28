@@ -80,7 +80,7 @@ export default function ProjectCard({ title = 'Opus Edu', description, dark: isD
       <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '4px', padding: '12px', height: '136px' }}>
         <div style={{ height: '38px', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
           <p style={{
-            margin: 0, fontFamily: 'Questrial, sans-serif',
+            margin: 0, fontFamily: "'Bitter', Georgia, serif",
             fontSize: '18px', fontWeight: 400, lineHeight: 1.2,
             letterSpacing: '-0.18px',
             color: visited ? (isDark ? '#a0a0a0' : '#414141') : (isDark ? '#ffffff' : t(isDark, 'text')),
@@ -91,7 +91,7 @@ export default function ProjectCard({ title = 'Opus Edu', description, dark: isD
         </div>
         {description && (
           <p style={{
-            margin: 0, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+            margin: 0, fontFamily: "'Bitter', Georgia, serif",
             fontSize: '14px', fontWeight: 400, lineHeight: 1.4,
             color: t(isDark, 'muted'),
             display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden',

@@ -22,7 +22,7 @@ export default function Navbar({ dark: isDark, onToggle, onNavigate, page }) {
           <span
             className="transition-colors duration-300"
             style={{
-              fontFamily: 'Questrial, sans-serif',
+              fontFamily: "'Bitter', Georgia, serif",
               fontSize: '22px', fontWeight: 400, lineHeight: '28px',
               color: t(isDark, 'text'),
               fontFeatureSettings: "'liga' 0",
@@ -46,7 +46,7 @@ export default function Navbar({ dark: isDark, onToggle, onNavigate, page }) {
               className="transition-colors duration-200"
               style={{
                 background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                fontFamily: 'Questrial, sans-serif',
+                fontFamily: "'Bitter', Georgia, serif",
                 fontSize: '18px', fontWeight: 400,
                 lineHeight: 1.2, letterSpacing: '-0.18px',
                 color: t(isDark, 'muted'),

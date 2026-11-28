@@ -1,22 +1,22 @@
 import { t } from './theme'
 
 export const navLabel = {
-  fontFamily: 'Questrial, sans-serif',
+  fontFamily: "'Bitter', Georgia, serif",
   fontSize: '18px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.18px',
 }
 
 export const bodyText = {
-  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  fontSize: '18px', fontWeight: 300, lineHeight: '28.8px', letterSpacing: '0px',
+  fontFamily: "'Bitter', Georgia, serif",
+  fontSize: '18px', fontWeight: 400, lineHeight: '28.8px', letterSpacing: '0px',
 }
 
 export const heading = {
-  fontFamily: 'Questrial, sans-serif',
-  fontSize: '22px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0.22px',
+  fontFamily: "'Bitter', Georgia, serif",
+  fontSize: '22px', fontWeight: 500, lineHeight: '28px', letterSpacing: '0.22px',
 }
 
 export const breadcrumbSep = {
-  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  fontFamily: "'Bitter', Georgia, serif",
   fontSize: '22px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0.22px',
 }
 

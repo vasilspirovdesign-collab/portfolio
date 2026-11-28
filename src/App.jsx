@@ -263,7 +263,7 @@ export default function App() {
         <section>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
             <h2 style={{
-              margin: 0, fontFamily: 'Questrial, sans-serif', fontSize: '18px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0px', color: t(dark, 'muted'), whiteSpace: 'nowrap',
+              margin: 0, fontFamily: "'Bitter', Georgia, serif", fontSize: '18px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0px', color: t(dark, 'muted'), whiteSpace: 'nowrap',
               overflow: 'hidden', textOverflow: 'ellipsis', transition: 'color 0.3s',
             }}>
               Projects I&apos;m Proud Of
@@ -272,7 +272,7 @@ export default function App() {
               onClick={() => setPage('projects')}
               style={{
                 background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-                fontFamily: 'Questrial, sans-serif', fontSize: '18px', fontWeight: 400,
+                fontFamily: "'Bitter', Georgia, serif", fontSize: '18px', fontWeight: 400,
                 lineHeight: '28px', color: '#005AFF', whiteSpace: 'nowrap', flexShrink: 0,
               }}
             >

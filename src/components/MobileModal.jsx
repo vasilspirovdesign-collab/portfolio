@@ -75,7 +75,7 @@ export default function MobileModal() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '12px', flexShrink: 0 }}>
           <div style={{ height: '38px', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
             <p id="mobile-modal-title" style={{
-              margin: 0, fontFamily: 'Questrial, sans-serif',
+              margin: 0, fontFamily: "'Bitter', Georgia, serif",
               fontSize: '18px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.18px',
               color: '#414141', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
             }}>
@@ -83,7 +83,7 @@ export default function MobileModal() {
             </p>
           </div>
           <p style={{
-            margin: 0, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+            margin: 0, fontFamily: "'Bitter', Georgia, serif",
             fontSize: '14px', fontWeight: 400, lineHeight: 1.4,
             color: '#757575',
           }}>
@@ -101,7 +101,7 @@ export default function MobileModal() {
               backgroundColor: pressed ? '#0044CC' : '#005AFF',
               border: 'none', borderRadius: '5px', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontFamily: 'Questrial, sans-serif', fontSize: '18px', fontWeight: 400,
+              fontFamily: "'Bitter', Georgia, serif", fontSize: '18px', fontWeight: 400,
               lineHeight: 1.2, letterSpacing: '-0.18px', color: '#ffffff',
               transition: 'background-color 150ms, transform 150ms',
               transform: pressed ? 'scale(0.97)' : 'scale(1)',

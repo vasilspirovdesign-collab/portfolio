@@ -26,7 +26,7 @@ const CERTIFICATES = [
 const TABS = ['Introduction', 'Resume', 'Certificates', 'Contacts']
 
 const BIO = [
-  'Dedicated and experienced UX Designer with a proven impact in DeFi and Blockchain start-ups. Thriving as a holistic practitioner, I seamlessly blend product and business processes, and systems.',
+  'Dedicated and experienced UX Designer with proven impact across DeFi, blockchain and payments. A holistic practitioner who blends product, business processes and systems thinking.',
   'My approach centres on crafting innovative, inclusive and sustainable solutions in the dynamic intersection of AI and user experience.',
   'I work across research, interaction design, and visual craft to turn ambiguous problems into shipped product. Equally at home defining new products from scratch and improving systems that already serve millions.',
 ]
@@ -118,7 +118,7 @@ export default function AboutPage({ dark, onBack, onToggle, initialTab }) {
 
           {activeTab === 'Contacts' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '694px', width: '100%' }}>
-              <p style={{ margin: 0, fontFamily: 'Questrial, sans-serif', fontSize: '22px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0.22px', color: textPrimary }}>
+              <p style={{ margin: 0, fontFamily: "'Bitter', Georgia, serif", fontSize: '22px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0.22px', color: textPrimary }}>
                 Contacts
               </p>
               {[
