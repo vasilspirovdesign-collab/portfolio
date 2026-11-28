@@ -47,8 +47,8 @@ export default function Navbar({ dark: isDark, onToggle, onNavigate, page }) {
               style={{
                 background: 'none', border: 'none', padding: 0, cursor: 'pointer',
                 fontFamily: "Bitter, Georgia, serif",
-                fontSize: '18px', fontWeight: 400,
-                lineHeight: 1.2, letterSpacing: '-0.18px',
+                fontSize: '16px', fontWeight: 400,
+                lineHeight: 1.2, letterSpacing: '-0.16px',
                 color: t(isDark, 'muted'),
                 whiteSpace: 'nowrap',
               }}
@@ -69,7 +69,7 @@ export default function Navbar({ dark: isDark, onToggle, onNavigate, page }) {
           className="icon-btn transition-opacity duration-200 hover:opacity-70"
           style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex' }}
         >
-          {isDark ? <Sun size={24} color={t(isDark, 'text')} strokeWidth={1.5} /> : <Moon size={24} color={t(isDark, 'text')} strokeWidth={1.5} />}
+          {isDark ? <Sun size={18} color={t(isDark, 'text')} strokeWidth={1.5} /> : <Moon size={18} color={t(isDark, 'text')} strokeWidth={1.5} />}
         </button>
       </div>
     </nav>

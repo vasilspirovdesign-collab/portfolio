@@ -2,7 +2,7 @@ import { t } from './theme'
 
 export const navLabel = {
   fontFamily: "Bitter, Georgia, serif",
-  fontSize: '18px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.18px',
+  fontSize: '16px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.16px',
 }
 
 export const bodyText = {
@@ -12,7 +12,7 @@ export const bodyText = {
 
 export const heading = {
   fontFamily: "Bitter, Georgia, serif",
-  fontSize: '22px', fontWeight: 700, lineHeight: '28px', letterSpacing: '0.22px',
+  fontSize: '18px', fontWeight: 700, lineHeight: '24px', letterSpacing: '0.18px',
 }
 
 export const breadcrumbSep = {

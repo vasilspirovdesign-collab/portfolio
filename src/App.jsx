@@ -1,25 +1,26 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { t } from './theme'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ProjectCard from './components/ProjectCard'
-import ProjectsPage from './pages/ProjectsPage'
-import ProjectDetailPage from './pages/ProjectDetailPage'
-import HederaPage from './pages/HederaPage'
-import CarbonChainPage from './pages/CarbonChainPage'
-import OpusAIPage from './pages/OpusAIPage'
-import AbuDhabiPage from './pages/AbuDhabiPage'
-import BinomialPage from './pages/BinomialPage'
-import MetawinPage from './pages/MetawinPage'
-import LimechainDSPage from './pages/LimechainDSPage'
-import IsogonalPage from './pages/IsogonalPage'
-import HederaMultiSigPage from './pages/HederaMultiSigPage'
-import PayooPage from './pages/PayooPage'
-import HarmonyPage from './pages/HarmonyPage'
-import AboutPage from './pages/AboutPage'
-import WorkflowPage from './pages/WorkflowPage'
 import MobileModal from './components/MobileModal'
 import { PROJECTS, FEATURED } from './data/projects'
+
+const ProjectsPage      = lazy(() => import('./pages/ProjectsPage'))
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
+const HederaPage        = lazy(() => import('./pages/HederaPage'))
+const CarbonChainPage   = lazy(() => import('./pages/CarbonChainPage'))
+const OpusAIPage        = lazy(() => import('./pages/OpusAIPage'))
+const AbuDhabiPage      = lazy(() => import('./pages/AbuDhabiPage'))
+const BinomialPage      = lazy(() => import('./pages/BinomialPage'))
+const MetawinPage       = lazy(() => import('./pages/MetawinPage'))
+const LimechainDSPage   = lazy(() => import('./pages/LimechainDSPage'))
+const IsogonalPage      = lazy(() => import('./pages/IsogonalPage'))
+const HederaMultiSigPage = lazy(() => import('./pages/HederaMultiSigPage'))
+const PayooPage         = lazy(() => import('./pages/PayooPage'))
+const HarmonyPage       = lazy(() => import('./pages/HarmonyPage'))
+const AboutPage         = lazy(() => import('./pages/AboutPage'))
+const WorkflowPage      = lazy(() => import('./pages/WorkflowPage'))
 
 function parseHash() {
   const hash = window.location.hash.slice(1)
@@ -101,146 +102,48 @@ export default function App() {
     if (page === 'home') document.title = 'Vasil Spirov - Portfolio'
   }, [page])
 
+  const sharedProps = { dark, onToggle: toggle }
+
   if (page === 'about-me') {
-    return <><MobileModal /><AboutPage dark={dark} onBack={() => setPage('home')} onToggle={toggle} initialTab={aboutInitialTab} /></>
+    return <><MobileModal /><Suspense fallback={null}><AboutPage {...sharedProps} onBack={() => setPage('home')} initialTab={aboutInitialTab} /></Suspense></>
   }
 
   if (page === 'workflow') {
-    return <><MobileModal /><WorkflowPage dark={dark} onBack={() => setPage('home')} onToggle={toggle} /></>
+    return <><MobileModal /><Suspense fallback={null}><WorkflowPage {...sharedProps} onBack={() => setPage('home')} /></Suspense></>
   }
 
   if (page === 'project-detail') {
-    if (selectedProject === 'Hedera Transaction Tool') {
-      return (
-        <><MobileModal /><HederaPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'Rowan Carbon Chain') {
-      return (
-        <><MobileModal /><CarbonChainPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'Opus Edu AI') {
-      return (
-        <><MobileModal /><OpusAIPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-          onOpenProject={openProject}
-        /></>
-      )
-    }
-    if (selectedProject === 'Metawin') {
-      return (
-        <><MobileModal /><MetawinPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'Binomial') {
-      return (
-        <><MobileModal /><BinomialPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'LimeCN Web3 Design System') {
-      return (
-        <><MobileModal /><LimechainDSPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'Explore Abu Dhabi') {
-      return (
-        <><MobileModal /><AbuDhabiPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'Hedera MultiSig') {
-      return (
-        <><MobileModal /><HederaMultiSigPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'ISO-Q Investment Platform') {
-      return (
-        <><MobileModal /><IsogonalPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'Payoo WL Prototype') {
-      return (
-        <><MobileModal /><PayooPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
-    if (selectedProject === 'Harmony Design System') {
-      return (
-        <><MobileModal /><HarmonyPage
-          dark={dark}
-          onHome={() => setPage('home')}
-          onBack={() => setPage('projects')}
-          onToggle={toggle}
-        /></>
-      )
-    }
+    const backToProjects = { onHome: () => setPage('home'), onBack: () => setPage('projects') }
+    let PageComponent = ProjectDetailPage
+    let extra = { project: selectedProject }
+
+    if (selectedProject === 'Hedera Transaction Tool') PageComponent = HederaPage
+    else if (selectedProject === 'Rowan Carbon Chain') PageComponent = CarbonChainPage
+    else if (selectedProject === 'Opus Edu AI') { PageComponent = OpusAIPage; extra = { onOpenProject: openProject } }
+    else if (selectedProject === 'Metawin') PageComponent = MetawinPage
+    else if (selectedProject === 'Binomial') PageComponent = BinomialPage
+    else if (selectedProject === 'LimeCN Web3 Design System') PageComponent = LimechainDSPage
+    else if (selectedProject === 'Explore Abu Dhabi') PageComponent = AbuDhabiPage
+    else if (selectedProject === 'Hedera MultiSig') PageComponent = HederaMultiSigPage
+    else if (selectedProject === 'ISO-Q Investment Platform') PageComponent = IsogonalPage
+    else if (selectedProject === 'Payoo WL Prototype') PageComponent = PayooPage
+    else if (selectedProject === 'Harmony Design System') PageComponent = HarmonyPage
+
     return (
-      <><MobileModal /><ProjectDetailPage
-        dark={dark}
-        project={selectedProject}
-        onHome={() => setPage('home')}
-        onBack={() => setPage('projects')}
-        onToggle={toggle}
-      /></>
+      <><MobileModal /><Suspense fallback={null}>
+        <PageComponent {...sharedProps} {...backToProjects} {...extra} />
+      </Suspense></>
     )
   }
 
   if (page === 'projects') {
     return (
-      <><MobileModal /><ProjectsPage
-        dark={dark}
+      <><MobileModal /><Suspense fallback={null}><ProjectsPage
+        {...sharedProps}
         onBack={() => setPage('home')}
         onOpenProject={openProject}
-        onToggle={toggle}
         visitedProjects={visitedProjects}
-      /></>
+      /></Suspense></>
     )
   }
 
@@ -255,7 +158,7 @@ export default function App() {
           </linearGradient>
         </defs>
       </svg>
-      <Navbar dark={dark} onToggle={() => setDark((d) => !d)} onNavigate={setPage} page={page} />
+      <Navbar dark={dark} onToggle={toggle} onNavigate={setPage} page={page} />
 
       <main style={{ display: 'flex', flexDirection: 'column', gap: '24px', padding: '30px', maxWidth: '1920px', margin: '0 auto', width: '100%' }}>
         <Hero onGoResume={() => { setAboutInitialTab('Resume'); setPage('about-me') }} />
