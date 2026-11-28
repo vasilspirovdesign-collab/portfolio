@@ -1,20 +1,19 @@
 import { useState } from 'react'
-import { SquareArrowOutUpRight, Check } from 'lucide-react'
+import { SquareArrowOutUpRight } from 'lucide-react'
 import { t } from '../theme'
 import { navLabel } from '../styles'
 
-export default function SidebarNav({ dark, tabs, activeTab, onTabChange, completedTabs = new Set() }) {
+export default function SidebarNav({ dark, tabs, activeTab, onTabChange }) {
   const [hovered, setHovered] = useState(null)
   const textSecondary = dark ? '#a2a3a5' : '#757575'
 
   return (
-    <aside aria-label="Page sections" style={{ width: '436px', flexShrink: 0, padding: '30px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', boxSizing: 'border-box', position: 'sticky', top: '64px', height: 'calc(100vh - 64px)', alignSelf: 'flex-start', overflowY: 'auto' }}>
+    <aside aria-label="Page sections" style={{ width: '280px', flexShrink: 0, padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', boxSizing: 'border-box', position: 'sticky', top: '64px', height: 'calc(100vh - 64px)', alignSelf: 'flex-start', overflowY: 'auto' }}>
       {tabs.map((tab, i) => {
         const isExternal = typeof tab === 'object' && tab.href
         const isNavLink = typeof tab === 'object' && tab.onClick
         const label = (isExternal || isNavLink) ? tab.label : tab
         const isActive = !isExternal && !isNavLink && tab === activeTab
-        const isCompleted = !isExternal && !isNavLink && completedTabs.has(tab)
 
         const handleClick = () => {
           if (isExternal) {
@@ -37,7 +36,7 @@ export default function SidebarNav({ dark, tabs, activeTab, onTabChange, complet
             aria-current={isActive ? 'page' : undefined}
             style={{
               display: 'flex', alignItems: 'center', gap: '20px',
-              width: '376px', height: '72px', padding: '0 16px', borderRadius: '8px',
+              width: '240px', height: '64px', padding: '0 16px', borderRadius: '8px',
               cursor: 'pointer', backgroundColor: isActive ? t(dark, 'border') : 'transparent',
               boxSizing: 'border-box', flexShrink: 0,
               border: 'none', background: isActive ? t(dark, 'border') : 'transparent',
@@ -57,7 +56,6 @@ export default function SidebarNav({ dark, tabs, activeTab, onTabChange, complet
             >
               {label}
               {(isExternal || isNavLink) && <SquareArrowOutUpRight size={18} strokeWidth={1.75} style={{ flexShrink: 0 }} />}
-              {isCompleted && <Check size={18} strokeWidth={1.75} style={{ flexShrink: 0 }} />}
             </span>
           </button>
         )
