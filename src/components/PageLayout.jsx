@@ -72,7 +72,7 @@ export default function PageLayout({ dark, onToggle, onHome, crumbs, tabs, activ
         <main
           id="main-content"
           className="page-enter"
-          style={{ flex: 1, padding: '32px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', gap: '24px', minHeight: 'calc(100vh - 64px)', ...mainStyle }}
+          style={{ flex: 1, padding: '32px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', gap: '24px', ...mainStyle }}
         >
           <div key={activeTab} className="tab-enter" style={{ display: 'contents' }}>
             {children}
@@ -85,7 +85,7 @@ export default function PageLayout({ dark, onToggle, onHome, crumbs, tabs, activ
             if (!prev && !next) return null
             const navigate = (tab) => { window.scrollTo({ top: 0, behavior: 'smooth' }); onTabChange?.(tab) }
             return (
-              <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', maxWidth: '694px', paddingTop: '24px', marginTop: 'auto' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', maxWidth: '694px', paddingTop: '24px', borderTop: `1px solid ${t(dark, 'border')}` }}>
                 {prev
                   ? <NavButton dark={dark} onClick={() => navigate(prev)} icon={<ChevronLeft size={18} strokeWidth={1.75} color={t(dark, 'text')} />} label={prev} align="left" />
                   : <div />}

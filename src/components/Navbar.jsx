@@ -10,12 +10,12 @@ export default function Navbar({ dark: isDark, onToggle, onNavigate, page }) {
       className="transition-[background-color,border-color] duration-300"
       style={{
         position: 'sticky', top: 0, zIndex: 100,
-        display: 'flex', height: '64px', alignItems: 'center',
-        justifyContent: 'space-between', padding: '0 30px',
+        height: '64px',
         borderBottom: `1px solid ${t(isDark, 'border')}`,
         backgroundColor: t(isDark, 'navBg'),
       }}
     >
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%', maxWidth: '1920px', margin: '0 auto', padding: '0 30px', width: '100%', boxSizing: 'border-box' }}>
       {/* Left: name */}
       <div style={{ display: 'flex', flex: '1 0 0', alignItems: 'center', gap: '8px', minWidth: 0 }}>
         <button onClick={() => onNavigate('home')} aria-label="Go to home" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
@@ -71,6 +71,7 @@ export default function Navbar({ dark: isDark, onToggle, onNavigate, page }) {
         >
           {isDark ? <Sun size={18} color={t(isDark, 'text')} strokeWidth={1.5} /> : <Moon size={18} color={t(isDark, 'text')} strokeWidth={1.5} />}
         </button>
+      </div>
       </div>
     </nav>
   )

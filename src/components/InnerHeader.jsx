@@ -22,12 +22,12 @@ export default function InnerHeader({ dark, onToggle, onHome, crumbs }) {
       className="transition-[background-color,border-color] duration-300"
       style={{
         position: 'sticky', top: 0, zIndex: 10,
-        display: 'flex', height: '64px', alignItems: 'center',
-        padding: '0 30px', gap: '24px',
+        height: '64px',
         borderBottom: `1px solid ${border}`,
         backgroundColor: t(dark, 'bg'),
       }}
     >
+      <div style={{ display: 'flex', alignItems: 'center', height: '100%', maxWidth: '1920px', margin: '0 auto', padding: '0 30px', width: '100%', boxSizing: 'border-box', gap: '24px' }}>
       <nav aria-label="Breadcrumb" style={{ display: 'flex', flex: '1 0 0', alignItems: 'center', gap: '16px', minWidth: 0 }}>
         <button onClick={onHome} aria-label="Go home" className="icon-btn" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex', flexShrink: 0 }}>
           <Home size={18} color={textSecondary} strokeWidth={1.5} />
@@ -58,6 +58,7 @@ export default function InnerHeader({ dark, onToggle, onHome, crumbs }) {
         <button onClick={onToggle} aria-label="Toggle theme" className="icon-btn transition-opacity duration-200 hover:opacity-70" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex' }}>
           {dark ? <Sun size={18} color={textPrimary} strokeWidth={1.5} /> : <Moon size={18} color={textPrimary} strokeWidth={1.5} />}
         </button>
+      </div>
       </div>
     </header>
     </>

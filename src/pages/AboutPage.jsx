@@ -77,7 +77,7 @@ export default function AboutPage({ dark, onBack, onToggle, initialTab }) {
           )}
 
           {activeTab === 'Resume' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '694px', maxWidth: '694px', flex: 1 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '694px', maxWidth: '694px' }}>
               <iframe
                 src={resumePdf}
                 title="Resume"
