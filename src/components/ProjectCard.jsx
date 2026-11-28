@@ -10,6 +10,8 @@ import metawinThumb from '../assets/metawin-thumb.png'
 import limechainThumb from '../assets/limechain-thumb.png'
 import isoqThumb from '../assets/iso-q-thumb.png'
 import hederaMultisigThumb from '../assets/hedera-multisig-thumb.png'
+import harmonyThumb from '../assets/harmony-thumb.png'
+
 
 const THUMBNAILS = {
   'Opus Edu': opusEduCover,
@@ -22,6 +24,7 @@ const THUMBNAILS = {
   'LimeCN Web3 Design System': limechainThumb,
   'ISO-Q Investment Platform': isoqThumb,
   'Hedera MultiSig': hederaMultisigThumb,
+  'Harmony Design System': harmonyThumb,
 }
 
 export default function ProjectCard({ title = 'Opus Edu', description, dark: isDark, onClick, empty, visited = false }) {
@@ -52,9 +55,9 @@ export default function ProjectCard({ title = 'Opus Edu', description, dark: isD
       }}
     >
       {/* Image */}
-      <div style={{ width: '100%', aspectRatio: '329 / 219', overflow: 'hidden', position: 'relative' }}>
+      <div style={{ width: '100%', aspectRatio: '329 / 219', overflow: 'hidden', position: 'relative', background: title === 'Harmony Design System' ? '#0D1240' : 'transparent' }}>
         {THUMBNAILS[title]
-          ? <img src={THUMBNAILS[title]} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          ? <img src={THUMBNAILS[title]} alt={title} style={{ width: '100%', height: '100%', objectFit: title === 'Harmony Design System' ? 'contain' : 'cover', display: 'block' }} />
           : <div style={{ width: '100%', height: '100%', background: isDark ? '#2a2a2a' : '#f0f0f0' }} />
         }
         {visited && (

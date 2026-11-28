@@ -9,7 +9,8 @@ export const PROJECTS = [
   { title: 'LimeCN Web3 Design System', description: 'An open-source Web3 component library built on shadcn/ui and Tailwind CSS, covering wallet states, token display, transaction flows, and address patterns.' },
   { title: 'Hedera MultiSig', description: 'A web application bringing multi-signature wallet creation and collaborative transaction management to the Hedera network - making a capability previously limited to technical users available to a broader audience.' },
   { title: 'Explore Abu Dhabi', description: 'A blockchain-powered tourism app for Solana Breakpoint 2025 - letting users claim NFT badges at landmarks, climb a leaderboard, and redeem points for real-world rewards.' },
-  { title: 'Payoo WL Prototype', description: 'A white-label Android payment app prototype for banking and fintech clients — built with token-based theming so each partner can apply their own brand without redesigning the product.' },
+  { title: 'Payoo WL Prototype', description: 'A white-label Android payment app prototype for banking and fintech clients - built with token-based theming so each partner can apply their own brand without redesigning the product.' },
+  { title: 'Harmony Design System', description: 'Ingenico\'s design system for the Axium family of Android payment terminals - covering tokens, colour, type, grid, motion, iconography, and partner logos, documented in a versioned zeroheight site.' },
 ]
 
 export const FEATURED = ['Opus Edu', 'Hedera Transaction Tool', 'LimeCN Web3 Design System', 'Opus Edu AI']

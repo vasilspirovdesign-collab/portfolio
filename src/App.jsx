@@ -15,6 +15,7 @@ import LimechainDSPage from './pages/LimechainDSPage'
 import IsogonalPage from './pages/IsogonalPage'
 import HederaMultiSigPage from './pages/HederaMultiSigPage'
 import PayooPage from './pages/PayooPage'
+import HarmonyPage from './pages/HarmonyPage'
 import AboutPage from './pages/AboutPage'
 import WorkflowPage from './pages/WorkflowPage'
 import MobileModal from './components/MobileModal'
@@ -203,6 +204,16 @@ export default function App() {
     if (selectedProject === 'Payoo WL Prototype') {
       return (
         <><MobileModal /><PayooPage
+          dark={dark}
+          onHome={() => setPage('home')}
+          onBack={() => setPage('projects')}
+          onToggle={toggle}
+        /></>
+      )
+    }
+    if (selectedProject === 'Harmony Design System') {
+      return (
+        <><MobileModal /><HarmonyPage
           dark={dark}
           onHome={() => setPage('home')}
           onBack={() => setPage('projects')}
