@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react'
 import { t } from '../theme'
 import { bodyText, heading, contentBlock, photoCard, photoImg } from '../styles'
 import PageLayout from '../components/PageLayout'
+import mshIntro from '../assets/msh-intro.png'
+import mshRole from '../assets/msh-role.png'
+import mshUserFlows from '../assets/msh-user-flows.png'
+import mshOutcome from '../assets/msh-outcome.png'
 
 const PROJECT = 'Merchant Settings Hub'
 
@@ -28,6 +32,9 @@ export default function MerchantSettingsHubPage({ dark, onBack, onHome, onToggle
 
       {activeTab === 'Introduction' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '26px', maxWidth: '694px' }}>
+          <div style={photoCard(dark)}>
+            <img src={mshIntro} alt="Merchant Settings Hub" style={photoImg} />
+          </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <h1 style={{ margin: 0, ...heading, color: textPrimary }}>Merchant Settings Hub</h1>
             <p style={{ margin: 0, ...bodyText, color: textPrimary }}>Role: Lead UX Designer · Ingenico · Merchant Settings Hub · APEX on AXIUM Android terminals</p>
@@ -65,6 +72,9 @@ export default function MerchantSettingsHubPage({ dark, onBack, onHome, onToggle
       {activeTab === 'My Role' && (
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>My Role</h2>
+          <div style={photoCard(dark)}>
+            <img src={mshRole} alt="Information Architecture" style={photoImg} />
+          </div>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
             <p style={{ margin: 0 }}>Lead UX Designer for Merchant Settings Hub, owning the information architecture and the UX/UI, aligned with APEX, through to the Figma demo.</p>
             <ul style={{ margin: 0, paddingLeft: '24px', listStyleType: 'disc', display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -124,6 +134,9 @@ export default function MerchantSettingsHubPage({ dark, onBack, onHome, onToggle
       {activeTab === 'User Flows' && (
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>User Flows</h2>
+          <div style={photoCard(dark)}>
+            <img src={mshUserFlows} alt="Connect the terminal to Wi-Fi" style={photoImg} />
+          </div>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -153,6 +166,9 @@ export default function MerchantSettingsHubPage({ dark, onBack, onHome, onToggle
       {activeTab === 'Outcome' && (
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>Outcome</h2>
+          <div style={photoCard(dark)}>
+            <img src={mshOutcome} alt="One look for every setting" style={photoImg} />
+          </div>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
             <p style={{ margin: 0 }}>The hub was defined as a baseline feature of the APEX UX/UI uplift, aimed at customer pain points around settings in every region. It gives merchants one place for settings instead of several, and it gives providers a standard settings experience in place of custom settings projects.</p>
             <p style={{ margin: 0 }}>The design deliverables were the UX/UI aligned with APEX and a Figma demo of the hub, alongside a Merchant Settings Hub user guide and an update to the APEX user guide.</p>
