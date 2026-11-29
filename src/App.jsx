@@ -20,6 +20,7 @@ const HederaMultiSigPage = lazy(() => import('./pages/HederaMultiSigPage'))
 const PayooPage         = lazy(() => import('./pages/PayooPage'))
 const HarmonyPage       = lazy(() => import('./pages/HarmonyPage'))
 const EX2Page           = lazy(() => import('./pages/EX2Page'))
+const MerchantSettingsHubPage = lazy(() => import('./pages/MerchantSettingsHubPage'))
 const AboutPage         = lazy(() => import('./pages/AboutPage'))
 const WorkflowPage      = lazy(() => import('./pages/WorkflowPage'))
 
@@ -119,6 +120,7 @@ export default function App() {
     else if (selectedProject === 'Payoo WL Prototype') PageComponent = PayooPage
     else if (selectedProject === 'Harmony Design System') PageComponent = HarmonyPage
     else if (selectedProject === 'EX2: Hardware Support in APEX') PageComponent = EX2Page
+    else if (selectedProject === 'Merchant Settings Hub') PageComponent = MerchantSettingsHubPage
 
     return (
       <><MobileModal /><Suspense fallback={null}>

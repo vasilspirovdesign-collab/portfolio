@@ -13,6 +13,7 @@ import hederaMultisigThumb from '../assets/hedera-multisig-thumb.png'
 import harmonyThumb from '../assets/harmony-thumb.png'
 import payooThumb from '../assets/payoo-thumb.png'
 import ex2Thumb from '../assets/ex2-thumb.png'
+import merchantSettingsHubThumb from '../assets/merchant-settings-hub-thumb.png'
 
 const CONTAIN_BG = {
   'Harmony Design System': '#0D1240',
@@ -32,6 +33,7 @@ const THUMBNAILS = {
   'Harmony Design System': harmonyThumb,
   'Payoo WL Prototype': payooThumb,
   'EX2: Hardware Support in APEX': ex2Thumb,
+  'Merchant Settings Hub': merchantSettingsHubThumb,
 }
 
 export default function ProjectCard({ title = 'Opus Edu', description, dark: isDark, onClick, empty, visited = false }) {
