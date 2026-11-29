@@ -76,7 +76,7 @@ export default function MobileModal() {
           <div style={{ height: '38px', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
             <p id="mobile-modal-title" style={{
               margin: 0, fontFamily: "Bitter, Georgia, serif",
-              fontSize: '18px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.18px',
+              fontSize: '16px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.18px',
               color: '#414141', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
             }}>
               Built for the big screen.
@@ -101,7 +101,7 @@ export default function MobileModal() {
               backgroundColor: pressed ? '#0044CC' : '#005AFF',
               border: 'none', borderRadius: '5px', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontFamily: "Bitter, Georgia, serif", fontSize: '18px', fontWeight: 400,
+              fontFamily: "Bitter, Georgia, serif", fontSize: '16px', fontWeight: 400,
               lineHeight: 1.2, letterSpacing: '-0.18px', color: '#ffffff',
               transition: 'background-color 150ms, transform 150ms',
               transform: pressed ? 'scale(0.97)' : 'scale(1)',

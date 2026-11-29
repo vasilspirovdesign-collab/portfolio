@@ -12,7 +12,7 @@ export const bodyText = {
 
 export const heading = {
   fontFamily: "Bitter, Georgia, serif",
-  fontSize: '18px', fontWeight: 700, lineHeight: '24px', letterSpacing: '0.18px',
+  fontSize: '16px', fontWeight: 700, lineHeight: '22px', letterSpacing: '0.16px',
 }
 
 export const breadcrumbSep = {

@@ -12,6 +12,11 @@ import isoqThumb from '../assets/iso-q-thumb.png'
 import hederaMultisigThumb from '../assets/hedera-multisig-thumb.png'
 import harmonyThumb from '../assets/harmony-thumb.png'
 import payooThumb from '../assets/payoo-thumb.png'
+import ex2Thumb from '../assets/ex2-thumb.png'
+
+const CONTAIN_BG = {
+  'Harmony Design System': '#0D1240',
+}
 
 const THUMBNAILS = {
   'Opus Edu': opusEduCover,
@@ -26,6 +31,7 @@ const THUMBNAILS = {
   'Hedera MultiSig': hederaMultisigThumb,
   'Harmony Design System': harmonyThumb,
   'Payoo WL Prototype': payooThumb,
+  'EX2: Hardware Support in APEX': ex2Thumb,
 }
 
 export default function ProjectCard({ title = 'Opus Edu', description, dark: isDark, onClick, empty, visited = false }) {
@@ -56,9 +62,9 @@ export default function ProjectCard({ title = 'Opus Edu', description, dark: isD
       }}
     >
       {/* Image */}
-      <div style={{ width: '100%', aspectRatio: '329 / 219', overflow: 'hidden', position: 'relative', background: title === 'Harmony Design System' ? '#0D1240' : 'transparent' }}>
+      <div style={{ width: '100%', aspectRatio: '329 / 219', overflow: 'hidden', position: 'relative', background: CONTAIN_BG[title] || 'transparent' }}>
         {THUMBNAILS[title]
-          ? <img src={THUMBNAILS[title]} alt={title} style={{ width: '100%', height: '100%', objectFit: title === 'Harmony Design System' ? 'contain' : 'cover', display: 'block' }} />
+          ? <img src={THUMBNAILS[title]} alt={title} style={{ width: '100%', height: '100%', objectFit: CONTAIN_BG[title] ? 'contain' : 'cover', display: 'block' }} />
           : <div style={{ width: '100%', height: '100%', background: isDark ? '#2a2a2a' : '#f0f0f0' }} />
         }
       </div>
@@ -68,7 +74,7 @@ export default function ProjectCard({ title = 'Opus Edu', description, dark: isD
         <div style={{ height: '38px', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
           <p style={{
             margin: 0, fontFamily: "Bitter, Georgia, serif",
-            fontSize: '18px', fontWeight: 400, lineHeight: 1.2,
+            fontSize: '16px', fontWeight: 400, lineHeight: 1.2,
             letterSpacing: '-0.18px',
             color: isDark ? '#ffffff' : t(isDark, 'text'),
             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', width: '100%',

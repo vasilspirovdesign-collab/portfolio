@@ -19,6 +19,7 @@ const IsogonalPage      = lazy(() => import('./pages/IsogonalPage'))
 const HederaMultiSigPage = lazy(() => import('./pages/HederaMultiSigPage'))
 const PayooPage         = lazy(() => import('./pages/PayooPage'))
 const HarmonyPage       = lazy(() => import('./pages/HarmonyPage'))
+const EX2Page           = lazy(() => import('./pages/EX2Page'))
 const AboutPage         = lazy(() => import('./pages/AboutPage'))
 const WorkflowPage      = lazy(() => import('./pages/WorkflowPage'))
 
@@ -40,25 +41,14 @@ function toHash(page, selectedProject) {
   return '#home'
 }
 
+
 export default function App() {
   const initial = parseHash()
   const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark')
   const [page, setPage] = useState(initial.page)
   const [selectedProject, setSelectedProject] = useState(initial.selectedProject)
   const [aboutInitialTab, setAboutInitialTab] = useState(undefined)
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth)
   const isMount = useRef(true)
-
-  useEffect(() => {
-    const onResize = () => setWindowWidth(window.innerWidth)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-
-  const featuredProjects = windowWidth > 1920
-    ? [...PROJECTS, { empty: true }]
-    : FEATURED
-
   const [visitedProjects, setVisitedProjects] = useState(new Set())
 
   const openProject = (title) => {
@@ -128,6 +118,7 @@ export default function App() {
     else if (selectedProject === 'ISO-Q Investment Platform') PageComponent = IsogonalPage
     else if (selectedProject === 'Payoo WL Prototype') PageComponent = PayooPage
     else if (selectedProject === 'Harmony Design System') PageComponent = HarmonyPage
+    else if (selectedProject === 'EX2: Hardware Support in APEX') PageComponent = EX2Page
 
     return (
       <><MobileModal /><Suspense fallback={null}>
@@ -165,34 +156,16 @@ export default function App() {
 
         <section>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
-            <h2 style={{
-              margin: 0, fontFamily: "Bitter, Georgia, serif", fontSize: '18px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0px', color: t(dark, 'muted'), whiteSpace: 'nowrap',
-              overflow: 'hidden', textOverflow: 'ellipsis', transition: 'color 0.3s',
-            }}>
-              Projects I&apos;m Proud Of
+            <h2 style={{ margin: 0, fontFamily: "Bitter, Georgia, serif", fontSize: '16px', fontWeight: 400, lineHeight: '28px', color: t(dark, 'muted') }}>
+              Projects
             </h2>
-            <button
-              onClick={() => setPage('projects')}
-              style={{
-                background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-                fontFamily: "Bitter, Georgia, serif", fontSize: '18px', fontWeight: 400,
-                lineHeight: '28px', color: '#005AFF', whiteSpace: 'nowrap', flexShrink: 0,
-              }}
-            >
+            <button onClick={() => setPage('projects')} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontFamily: "Bitter, Georgia, serif", fontSize: '16px', fontWeight: 400, color: '#005AFF', whiteSpace: 'nowrap' }}>
               See all
             </button>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 340px)', gap: '24px', width: '100%' }}>
-            {featuredProjects.map((project, i) => (
-              <ProjectCard
-                key={i}
-                dark={dark}
-                title={project.title}
-                description={project.description}
-                empty={project.empty}
-                visited={project.empty ? false : visitedProjects.has(project.title)}
-                onClick={project.empty ? undefined : () => openProject(project.title)}
-              />
+            {FEATURED.map((project, i) => (
+              <ProjectCard key={i} dark={dark} title={project.title} description={project.description} visited={visitedProjects.has(project.title)} onClick={() => openProject(project.title)} />
             ))}
           </div>
         </section>

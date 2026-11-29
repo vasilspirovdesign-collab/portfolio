@@ -127,7 +127,7 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
       {activeTab === 'User Flows' && (
         <div style={contentBlock}>
           <h2 style={{ margin: 0, ...heading, color: textPrimary }}>User Flows</h2>
-          <div style={photoCard(dark)}><img src={payooUserFlows} alt="Payoo user flows — transactions, analytics, settings" style={photoImg} /></div>
+          <div style={photoCard(dark)}><img src={payooUserFlows} alt="Payoo user flows - transactions, analytics, settings" style={photoImg} /></div>
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

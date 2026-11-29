@@ -7,7 +7,7 @@ const innerShadow = 'inset 1px -1px 10px 0px rgba(255,255,255,0.15), inset 0px 1
 
 const rowText = {
   fontFamily: "Bitter, Georgia, serif",
-  fontSize: '18px', fontWeight: 400,
+  fontSize: '16px', fontWeight: 400,
   lineHeight: 'normal', letterSpacing: '-0.18px',
   color: '#414141',
   whiteSpace: 'nowrap',
