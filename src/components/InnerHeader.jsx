@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { Home, Moon, Sun } from 'lucide-react'
 import { t } from '../theme'
-import { navLabel, breadcrumbSep } from '../styles'
+import { labelText, display } from '../styles'
 
 export default function InnerHeader({ dark, onToggle, onHome, crumbs }) {
   const textPrimary = dark ? '#d0d2d0' : '#414141'
@@ -37,16 +37,16 @@ export default function InnerHeader({ dark, onToggle, onHome, crumbs }) {
           const color = crumb.onClick ? textSecondary : (isActiveLast ? (dark ? '#d0d2d0' : '#171717') : textSecondary)
           return (
             <Fragment key={i}>
-              <span aria-hidden="true" style={{ ...breadcrumbSep, color: border, flexShrink: 0 }}>/</span>
+              <span aria-hidden="true" style={{ ...display, color: border, flexShrink: 0 }}>/</span>
               {crumb.onClick ? (
                 <button
                   onClick={crumb.onClick}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, ...navLabel, color, whiteSpace: 'nowrap', flexShrink: 0 }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, ...labelText, color, whiteSpace: 'nowrap', flexShrink: 0 }}
                 >
                   {crumb.label}
                 </button>
               ) : (
-                <span style={{ ...navLabel, color, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ ...labelText, color, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {crumb.label}
                 </span>
               )}

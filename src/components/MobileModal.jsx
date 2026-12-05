@@ -4,6 +4,7 @@ import shape1 from '../assets/mobile-shape-1.svg'
 import shape2 from '../assets/mobile-shape-2.svg'
 import shape3 from '../assets/mobile-shape-3.svg'
 import shape4 from '../assets/mobile-shape-4.svg'
+import { labelText, small } from '../styles'
 
 export default function MobileModal() {
   const [visible, setVisible] = useState(false)
@@ -75,16 +76,14 @@ export default function MobileModal() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '12px', flexShrink: 0 }}>
           <div style={{ height: '38px', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
             <p id="mobile-modal-title" style={{
-              margin: 0, fontFamily: "Bitter, Georgia, serif",
-              fontSize: '16px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.18px',
+              margin: 0, ...labelText,
               color: '#414141', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
             }}>
               Built for the big screen.
             </p>
           </div>
           <p style={{
-            margin: 0, fontFamily: "Bitter, Georgia, serif",
-            fontSize: '14px', fontWeight: 400, lineHeight: 1.4,
+            margin: 0, ...small,
             color: '#757575',
           }}>
             Some tools need room to breathe. Open this on your desktop for the full experience.
@@ -101,8 +100,7 @@ export default function MobileModal() {
               backgroundColor: pressed ? '#0044CC' : '#005AFF',
               border: 'none', borderRadius: '5px', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontFamily: "Bitter, Georgia, serif", fontSize: '16px', fontWeight: 400,
-              lineHeight: 1.2, letterSpacing: '-0.18px', color: '#ffffff',
+              ...labelText, color: '#ffffff',
               transition: 'background-color 150ms, transform 150ms',
               transform: pressed ? 'scale(0.97)' : 'scale(1)',
             }}

@@ -131,37 +131,37 @@ export default function PayooPage({ dark, onBack, onHome, onToggle }) {
           <div style={{ ...bodyText, color: textPrimary, display: 'flex', flexDirection: 'column', gap: '40px' }}>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Login</h3>
+              <h3 style={{ margin: 0, ...heading, color: textPrimary }}>Login</h3>
               <p style={{ margin: 0 }}>The entry point for every user. A branded splash leads to sign-in with email and PIN, with biometrics on supported devices. A lock screen catches re-entry after inactivity without a full sign-out. Password reset and device registration branch off the main path, each with its own confirmation and verification steps.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Sale</h3>
+              <h3 style={{ margin: 0, ...heading, color: textPrimary }}>Sale</h3>
               <p style={{ margin: 0 }}>The core flow and the most used path in the product. The merchant enters the amount, picks a payment method if needed, and presents the terminal for the card: tap, insert or swipe. The flow covers PIN entry, processing, and success or decline. A successful sale goes to receipt options: print, eReceipt or skip. Pre-auth and Sonic are variants within this flow, not separate journeys.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Transactions</h3>
+              <h3 style={{ margin: 0, ...heading, color: textPrimary }}>Transactions</h3>
               <p style={{ margin: 0 }}>A filterable list of every processed transaction, each with its status: completed, voided, declined, refunded or failed. Selecting one opens the detail view with amount, method, timestamp and available actions. Eligible transactions can be voided or refunded right there, without going back to the home screen. Declines and failures get their own detail screens with specific messaging, not a generic error.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Refund</h3>
+              <h3 style={{ margin: 0, ...heading, color: textPrimary }}>Refund</h3>
               <p style={{ margin: 0 }}>Started from the transaction detail. The merchant enters a full or partial amount, and the terminal prompts for the card to complete the return. It mirrors the sale: a locked confirmation before the irreversible action, processing, then success or failure. For partial refunds, the confirmation shows the original amount next to the refund to reduce errors.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Void</h3>
+              <h3 style={{ margin: 0, ...heading, color: textPrimary }}>Void</h3>
               <p style={{ margin: 0 }}>For transactions that have not settled yet. The merchant selects the transaction and confirms, with no card needed. A single confirmation screen shows the amount and a clear warning that the action cannot be undone. Processing and outcomes match sale and refund, so every terminal action works the same way.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Analytics</h3>
+              <h3 style={{ margin: 0, ...heading, color: textPrimary }}>Analytics</h3>
               <p style={{ margin: 0 }}>A summary of sales volume, transaction count and revenue over a chosen period. It is built for a quick end-of-shift or end-of-day check, not deep analysis: top-line totals, a trend chart and a breakdown by payment method. Date range and station filters let merchants scope the data to their own activity.</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <h3 style={{ margin: 0, ...heading, fontSize: '16px', color: textPrimary }}>Settings</h3>
+              <h3 style={{ margin: 0, ...heading, color: textPrimary }}>Settings</h3>
               <p style={{ margin: 0 }}>Terminal configuration, connectivity and account. Merchants manage WiFi and network, set receipt printing preferences and reach app settings. The get-connected flow handles first-time terminal pairing and switching between devices. Terminals with a battery also manage charging here. Logout sits at the bottom and asks for confirmation before signing the device out.</p>
             </div>
 

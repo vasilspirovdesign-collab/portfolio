@@ -1,14 +1,13 @@
 import { Mail, Phone, Download } from 'lucide-react'
 import heroImage from '../assets/hero.jpg'
 import resumeImg from '../assets/resume.png'
+import { labelText } from '../styles'
 
 const cardShadow  = '1px 1px 12px 0px rgba(65,65,65,0.07), -2px -2px 20px 0px rgba(117,117,117,0.08), 5px -3px 30px 0px rgba(117,117,117,0.1)'
 const innerShadow = 'inset 1px -1px 10px 0px rgba(255,255,255,0.15), inset 0px 1px 6px 0px rgba(240,240,240,0.06)'
 
 const rowText = {
-  fontFamily: "Bitter, Georgia, serif",
-  fontSize: '16px', fontWeight: 400,
-  lineHeight: 'normal', letterSpacing: '-0.18px',
+  ...labelText,
   color: '#414141',
   whiteSpace: 'nowrap',
 }
@@ -19,7 +18,7 @@ export default function Hero({ onGoResume }) {
       <img
         src={heroImage}
         alt="Vasil Spirov - click to view resume"
-        fetchpriority="high"
+        fetchPriority="high"
         onClick={onGoResume}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onGoResume?.() } }}
         role="button"

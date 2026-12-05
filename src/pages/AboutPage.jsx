@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Copy, Check } from 'lucide-react'
 import { t } from '../theme'
-import { heading, bodyText, photoCard, photoImg } from '../styles'
+import { display, heading, bodyText, photoCard, photoImg } from '../styles'
 import PageLayout from '../components/PageLayout'
 import profilePhoto from '../assets/smallerVasko.png'
 import resumePdf from '../assets/resume.pdf'
@@ -118,7 +118,7 @@ export default function AboutPage({ dark, onBack, onToggle, initialTab }) {
 
           {activeTab === 'Contacts' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '694px', width: '100%' }}>
-              <p style={{ margin: 0, fontFamily: "Bitter, Georgia, serif", fontSize: '22px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0.22px', color: textPrimary }}>
+              <p style={{ margin: 0, ...display, color: textPrimary }}>
                 Contacts
               </p>
               {[

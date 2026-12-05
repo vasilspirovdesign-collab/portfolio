@@ -1,4 +1,5 @@
-export const PROJECTS = [
+const ALL_PROJECTS = [
+  { title: 'Merchant Dashboard', category: 'payments', hidden: true, description: 'Phase 2 of the APEX home screen - moving settings into the Merchant Settings Hub and connecting the two apps with one tap, the right access level, and a clean way back to payments.' },
   { title: 'Merchant Settings Hub', category: 'payments', description: 'A standalone settings app for Ingenico AXIUM terminals - bringing Android, device and APEX settings into one place, styled as part of APEX.' },
   { title: 'EX2: Hardware Support in APEX', category: 'payments', description: 'Android Next Gen terminal hardware support integrated into the APEX payment app - enabling the EX2 device family across core flows.' },
   { title: 'Harmony Design System', category: 'payments', description: 'Ingenico\'s design system for the Axium family of Android payment terminals - covering tokens, colour, type, grid, motion, iconography, and partner logos, documented in a versioned zeroheight site.' },
@@ -14,6 +15,8 @@ export const PROJECTS = [
   { title: 'Rowan Carbon Chain', category: 'defi', description: 'A blockchain-based platform for issuing, managing, and retiring carbon offset certificates via smart contracts.' },
   { title: 'Hedera Transaction Tool', category: 'defi', description: 'A transaction tool built on the Hedera network, enabling fast and low-cost token transfers with a clean, accessible interface.' },
 ]
+
+export const PROJECTS = ALL_PROJECTS.filter(p => !p.hidden)
 
 export const FEATURED = ['EX2: Hardware Support in APEX', 'ISO-Q Investment Platform', 'Payoo WL Prototype', 'Opus Edu']
   .map(title => PROJECTS.find(p => p.title === title))

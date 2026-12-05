@@ -1,23 +1,37 @@
 import { t } from './theme'
 
-export const navLabel = {
-  fontFamily: "Bitter, Georgia, serif",
-  fontSize: '16px', fontWeight: 400, lineHeight: 1.2, letterSpacing: '-0.16px',
+// Type scale: the only typography styles in the project. Spread one into a
+// style object and override color/weight there, never size or spacing.
+const FONT = '"Inter", sans-serif'
+
+// 22px: site name, page-level labels, breadcrumb separator
+export const display = {
+  fontFamily: FONT,
+  fontSize: '22px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0.22px',
 }
 
-export const bodyText = {
-  fontFamily: "Bitter, Georgia, serif",
-  fontSize: '16px', fontWeight: 400, lineHeight: '25.6px', letterSpacing: '0px',
-}
-
+// 16px bold: case study titles and section headings
 export const heading = {
-  fontFamily: "Bitter, Georgia, serif",
+  fontFamily: FONT,
   fontSize: '16px', fontWeight: 700, lineHeight: '22px', letterSpacing: '0.16px',
 }
 
-export const breadcrumbSep = {
-  fontFamily: "Bitter, Georgia, serif",
-  fontSize: '22px', fontWeight: 400, lineHeight: '28px', letterSpacing: '0.22px',
+// 16px: long-form reading text
+export const bodyText = {
+  fontFamily: FONT,
+  fontSize: '16px', fontWeight: 400, lineHeight: '25.6px', letterSpacing: '0px',
+}
+
+// 16px single-line UI text: nav, breadcrumbs, tabs, buttons, links, card titles
+export const labelText = {
+  fontFamily: FONT,
+  fontSize: '16px', fontWeight: 400, lineHeight: '20px', letterSpacing: '-0.16px',
+}
+
+// 14px: card descriptions, image captions
+export const small = {
+  fontFamily: FONT,
+  fontSize: '14px', fontWeight: 400, lineHeight: '20px', letterSpacing: '0px',
 }
 
 export const photoCard = (dark) => ({

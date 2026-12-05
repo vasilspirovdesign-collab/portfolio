@@ -4,7 +4,8 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ProjectCard from './components/ProjectCard'
 import MobileModal from './components/MobileModal'
-import { PROJECTS, FEATURED } from './data/projects'
+import { FEATURED } from './data/projects'
+import { labelText } from './styles'
 
 const ProjectsPage      = lazy(() => import('./pages/ProjectsPage'))
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
@@ -21,6 +22,7 @@ const PayooPage         = lazy(() => import('./pages/PayooPage'))
 const HarmonyPage       = lazy(() => import('./pages/HarmonyPage'))
 const EX2Page           = lazy(() => import('./pages/EX2Page'))
 const MerchantSettingsHubPage = lazy(() => import('./pages/MerchantSettingsHubPage'))
+const MerchantDashboardPage   = lazy(() => import('./pages/MerchantDashboardPage'))
 const AboutPage         = lazy(() => import('./pages/AboutPage'))
 const WorkflowPage      = lazy(() => import('./pages/WorkflowPage'))
 
@@ -50,18 +52,11 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(initial.selectedProject)
   const [aboutInitialTab, setAboutInitialTab] = useState(undefined)
   const isMount = useRef(true)
-  const [visitedProjects, setVisitedProjects] = useState(new Set())
 
   const openProject = (title) => {
     setSelectedProject(title)
     setPage('project-detail')
   }
-
-  useEffect(() => {
-    const handler = (e) => setVisitedProjects(prev => new Set([...prev, e.detail.title]))
-    window.addEventListener('project-read', handler)
-    return () => window.removeEventListener('project-read', handler)
-  }, [])
 
   const toggle = () => setDark((d) => {
     const next = !d
@@ -121,6 +116,7 @@ export default function App() {
     else if (selectedProject === 'Harmony Design System') PageComponent = HarmonyPage
     else if (selectedProject === 'EX2: Hardware Support in APEX') PageComponent = EX2Page
     else if (selectedProject === 'Merchant Settings Hub') PageComponent = MerchantSettingsHubPage
+    else if (selectedProject === 'Merchant Dashboard') PageComponent = MerchantDashboardPage
 
     return (
       <><MobileModal /><Suspense fallback={null}>
@@ -135,7 +131,6 @@ export default function App() {
         {...sharedProps}
         onBack={() => setPage('home')}
         onOpenProject={openProject}
-        visitedProjects={visitedProjects}
       /></Suspense></>
     )
   }
@@ -158,16 +153,16 @@ export default function App() {
 
         <section>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
-            <h2 style={{ margin: 0, fontFamily: "Bitter, Georgia, serif", fontSize: '16px', fontWeight: 400, lineHeight: '28px', color: t(dark, 'muted') }}>
+            <h2 style={{ margin: 0, ...labelText, color: t(dark, 'muted') }}>
               Projects
             </h2>
-            <button onClick={() => setPage('projects')} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontFamily: "Bitter, Georgia, serif", fontSize: '16px', fontWeight: 400, color: '#005AFF', whiteSpace: 'nowrap' }}>
+            <button onClick={() => setPage('projects')} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, ...labelText, color: '#005AFF', whiteSpace: 'nowrap' }}>
               See all
             </button>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 340px)', gap: '24px', width: '100%' }}>
             {FEATURED.map((project, i) => (
-              <ProjectCard key={i} dark={dark} title={project.title} description={project.description} visited={visitedProjects.has(project.title)} onClick={() => openProject(project.title)} />
+              <ProjectCard key={i} dark={dark} title={project.title} description={project.description} onClick={() => openProject(project.title)} />
             ))}
           </div>
         </section>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { SquareArrowOutUpRight } from 'lucide-react'
 import { t } from '../theme'
-import { navLabel } from '../styles'
+import { labelText } from '../styles'
 
 export default function SidebarNav({ dark, tabs, activeTab, onTabChange }) {
   const [hovered, setHovered] = useState(null)
@@ -46,7 +46,7 @@ export default function SidebarNav({ dark, tabs, activeTab, onTabChange }) {
           >
             <span
               style={{
-                ...navLabel,
+                ...labelText,
                 color: (isExternal || isNavLink) ? '#005AFF' : (isActive ? (dark ? '#d0d2d0' : '#171717') : (isHovered ? (dark ? '#d0d2d0' : '#171717') : textSecondary)),
                 whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                 flex: 1,

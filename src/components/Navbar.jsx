@@ -1,5 +1,6 @@
 import { Moon, Sun } from 'lucide-react'
 import { t } from '../theme'
+import { display, labelText } from '../styles'
 
 const NAV_LINKS = ['Projects', 'Workflow', 'About Me']
 
@@ -22,8 +23,7 @@ export default function Navbar({ dark: isDark, onToggle, onNavigate, page }) {
           <span
             className="transition-colors duration-300"
             style={{
-              fontFamily: "Bitter, Georgia, serif",
-              fontSize: '22px', fontWeight: 400, lineHeight: '28px',
+              ...display,
               color: t(isDark, 'text'),
               fontFeatureSettings: "'liga' 0",
               whiteSpace: 'nowrap',
@@ -46,9 +46,7 @@ export default function Navbar({ dark: isDark, onToggle, onNavigate, page }) {
               className="transition-colors duration-200"
               style={{
                 background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                fontFamily: "Bitter, Georgia, serif",
-                fontSize: '16px', fontWeight: 400,
-                lineHeight: 1.2, letterSpacing: '-0.16px',
+                ...labelText,
                 color: t(isDark, 'muted'),
                 whiteSpace: 'nowrap',
               }}

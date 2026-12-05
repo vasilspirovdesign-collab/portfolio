@@ -3,10 +3,11 @@ import { t } from '../theme'
 import InnerHeader from '../components/InnerHeader'
 import ProjectCard from '../components/ProjectCard'
 import { PROJECTS } from '../data/projects'
+import { labelText } from '../styles'
 
 const TABS = { all: 'All', payments: 'Payments', defi: 'DeFi' }
 
-export default function ProjectsPage({ dark, onBack, onToggle, onOpenProject, visitedProjects = new Set() }) {
+export default function ProjectsPage({ dark, onBack, onToggle, onOpenProject }) {
   const [activeTab, setActiveTab] = useState('all')
   useEffect(() => { document.title = 'Projects - Vasil Spirov' }, [])
 
@@ -25,7 +26,7 @@ export default function ProjectsPage({ dark, onBack, onToggle, onOpenProject, vi
               onClick={() => setActiveTab(key)}
               style={{
                 background: 'none', border: 'none', cursor: 'pointer', padding: '0 0 8px 0',
-                fontFamily: "Bitter, Georgia, serif", fontSize: '16px', fontWeight: activeTab === key ? 700 : 400,
+                ...labelText, fontWeight: activeTab === key ? 700 : 400,
                 color: activeTab === key ? textActive : textMuted,
                 borderBottom: activeTab === key ? `2px solid ${textActive}` : '2px solid transparent',
                 transition: 'color 200ms, border-color 200ms',
@@ -43,7 +44,6 @@ export default function ProjectsPage({ dark, onBack, onToggle, onOpenProject, vi
               dark={dark}
               title={project.title}
               description={project.description}
-              visited={visitedProjects.has(project.title)}
               onClick={() => onOpenProject?.(project.title)}
             />
           ))}
